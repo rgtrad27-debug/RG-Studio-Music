@@ -8,6 +8,7 @@ on:
       - ".github/scripts/enhance_rgmo_v5.py"
       - ".github/scripts/fix_rgmo_v5_compile.py"
       - ".github/scripts/enable_spectrum_permission.py"
+      - ".github/scripts/add_audd_test.py"
       - "README.md"
 
 permissions:
@@ -33,6 +34,7 @@ jobs:
           python3 .github/scripts/enhance_rgmo_v5.py
           python3 .github/scripts/fix_rgmo_v5_compile.py
           python3 .github/scripts/enable_spectrum_permission.py
+          python3 .github/scripts/add_audd_test.py
           python3 -m pip install --user Pillow
           python3 - <<'PY'
           from pathlib import Path
