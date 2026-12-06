@@ -107,5 +107,8 @@ p=src/"App.kt"; s=p.read_text()
 s=s.replace('"Fontes: Jamendo e Internet Archive (ouvir e baixar quando permitido) e Audius (ouvir).",','"Fontes independentes: Jamendo, Audius e Internet Archive (download conforme licença/autorização); Deezer e Apple Music oferecem prévias.",',1)
 s=s.replace('Text("\${t.artist} · \${t.source}", style = MaterialTheme.typography.bodySmall, maxLines = 1)','Text("\${t.artist} · \${t.source}", style = MaterialTheme.typography.bodySmall, maxLines = 1)\n                            t.license?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary, maxLines = 2, overflow = TextOverflow.Ellipsis) }',1)
 p.write_text(s)
+for filename in ("Identifier.kt", "Online.kt", "App.kt"):
+    target=src/filename
+    target.write_text(target.read_text().replace(chr(92)+"$"+"{", "$"+"{"))
 p=project/"app/build.gradle.kts"; s=p.read_text().replace("versionCode = 6","versionCode = 7").replace('versionName = "1.3.0"','versionName = "1.4.0"'); p.write_text(s)
 print("RG Music Organizer 1.4.0 enhancements applied")
