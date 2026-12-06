@@ -6,6 +6,7 @@ on:
       - "RGMusicOrganizer_Fonte_4_2.zip"
       - ".github/workflows/build-android.yml"
       - ".github/scripts/enhance_rgmo_v5.py"
+      - ".github/scripts/fix_rgmo_v5_compile.py"
       - "README.md"
 
 permissions:
@@ -29,6 +30,7 @@ jobs:
       - name: Apply RG Music Organizer 1.2.0 enhancements
         run: |
           python3 .github/scripts/enhance_rgmo_v5.py
+          python3 .github/scripts/fix_rgmo_v5_compile.py
           python3 -m pip install --user Pillow
           python3 - <<'PY'
           from pathlib import Path
