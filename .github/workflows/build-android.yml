@@ -74,6 +74,12 @@ jobs:
           grep -q "MediaStore.Audio.Media.EXTERNAL_CONTENT_URI" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/LibraryScanner.kt
           ! grep -q "val m = MediaStore.Audio.Media" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/LibraryScanner.kt
 
+      - name: Package enhanced source revision 5.0
+        run: |
+          cd source/MusicOrganizer
+          zip -qr "$GITHUB_WORKSPACE/RG-Music-Organizer-FONTE-REVISAO-5.0.zip" . \\
+            -x "**/.gradle/*" "**/build/*" "**/.idea/*"
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -103,5 +109,13 @@ jobs:
         with:
           name: RG-Music-Organizer-debug-apk
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload enhanced source
+        uses: actions/upload-artifact@v4
+        with:
+          name: RG-Music-Organizer-source-rev-5
+          path: RG-Music-Organizer-FONTE-REVISAO-5.0.zip
           if-no-files-found: error
           retention-days: 14
