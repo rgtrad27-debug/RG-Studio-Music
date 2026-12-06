@@ -25,6 +25,19 @@ jobs:
           test -f source/MusicOrganizer/settings.gradle.kts
           echo "PROJECT_DIR=$GITHUB_WORKSPACE/source/MusicOrganizer" >> "$GITHUB_ENV"
 
+      - name: Apply MediaStore Kotlin compatibility fix
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/LibraryScanner.kt")
+          s = p.read_text()
+          s = s.replace("        val m = MediaStore.Audio.Media\n", "")
+          s = s.replace("m.", "MediaStore.Audio.Media.")
+          p.write_text(s)
+          PY
+          grep -q "MediaStore.Audio.Media.EXTERNAL_CONTENT_URI" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/LibraryScanner.kt
+          ! grep -q "val m = MediaStore.Audio.Media" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/LibraryScanner.kt
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
