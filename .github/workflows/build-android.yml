@@ -10,6 +10,7 @@ on:
       - ".github/scripts/enable_spectrum_permission.py"
       - ".github/scripts/add_audd_test.py"
       - "enhancements-v6/**"
+      - "enhancements-v7/**"
       - "README.md"
 
 permissions:
@@ -85,10 +86,19 @@ jobs:
           grep -q "onValueChangeFinished" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/NowPlayingBar.kt
           grep -q "audioExtensions" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/Online.kt
 
-      - name: Package enhanced source revision 6.0
+      - name: Apply RG Music Organizer 1.4.0 catalog and recognition improvements
+        run: |
+          python3 enhancements-v7/apply.py
+          grep -q "versionCode = 7" source/MusicOrganizer/app/build.gradle.kts
+          grep -q "searchDeezer" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/Online.kt
+          grep -q "searchApple" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/Online.kt
+          grep -q "enrichCatalog" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/Identifier.kt
+          grep -q "FieldKey.GENRE" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/Tagger.kt
+
+      - name: Package enhanced source revision 7.0
         run: |
           cd source/MusicOrganizer
-          zip -qr "$GITHUB_WORKSPACE/RG-Music-Organizer-FONTE-REVISAO-6.0.zip" . -x "*/.gradle/*" "*/build/*" "*/.idea/*"
+          zip -qr "$GITHUB_WORKSPACE/RG-Music-Organizer-FONTE-REVISAO-7.0.zip" . -x "*/.gradle/*" "*/build/*" "*/.idea/*"
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -125,7 +135,7 @@ jobs:
       - name: Upload enhanced source
         uses: actions/upload-artifact@v4
         with:
-          name: RG-Music-Organizer-source-rev-6
-          path: RG-Music-Organizer-FONTE-REVISAO-6.0.zip
+          name: RG-Music-Organizer-source-rev-7
+          path: RG-Music-Organizer-FONTE-REVISAO-7.0.zip
           if-no-files-found: error
           retention-days: 14
