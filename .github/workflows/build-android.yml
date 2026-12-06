@@ -33,7 +33,7 @@ jobs:
           p = Path("source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/LibraryScanner.kt")
           s = p.read_text()
           s = s.replace("        val m = MediaStore.Audio.Media\n", "")
-          s = re.sub(r"(?<![\\w.])m\\.", "MediaStore.Audio.Media.", s)
+          s = re.sub(r"(?<![\w.])m\.", "MediaStore.Audio.Media.", s)
           p.write_text(s)
           PY
           grep -q "package com.musicorganizer.app" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/LibraryScanner.kt
