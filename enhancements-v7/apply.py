@@ -66,7 +66,7 @@ s=s.replace("        return jam + searchAudius(q) + searchArchive(q)",'''       
             .sortedByDescending { if(it.downloadUrl!=null) 1 else 0 }''',1)
 s=s.replace("&fl%5B%5D=creator&rows=15&output=json","&fl%5B%5D=creator&fl%5B%5D=licenseurl&rows=20&output=json",1)
 s=s.replace('''            OnlineTrack("Internet Archive", o.optString("identifier"), o.optString("title"), creator,
-                null, "https://archive.org/services/img/\${o.optString("identifier")}", "", "pending")''','''            val license=o.optString("licenseurl").ifBlank{null}
+                null, "https://archive.org/services/img/${o.optString("identifier")}", "", "pending")''','''            val license=o.optString("licenseurl").ifBlank{null}
             OnlineTrack("Internet Archive",o.optString("identifier"),o.optString("title"),creator,null,
                 "https://archive.org/services/img/\${o.optString("identifier")}","",null,license?:"Licença não identificada")''',1)
 s=s.replace('''            val files = JSONObject(txt).optJSONArray("files") ?: return null''','''            val root=JSONObject(txt)
@@ -105,7 +105,7 @@ s=s.replace(marker,extra+marker,1)
 p.write_text(s)
 p=src/"App.kt"; s=p.read_text()
 s=s.replace('"Fontes: Jamendo e Internet Archive (ouvir e baixar quando permitido) e Audius (ouvir).",','"Fontes independentes: Jamendo, Audius e Internet Archive (download conforme licença/autorização); Deezer e Apple Music oferecem prévias.",',1)
-s=s.replace('Text("\${t.artist} · \${t.source}", style = MaterialTheme.typography.bodySmall, maxLines = 1)','Text("\${t.artist} · \${t.source}", style = MaterialTheme.typography.bodySmall, maxLines = 1)\n                            t.license?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary, maxLines = 2, overflow = TextOverflow.Ellipsis) }',1)
+s=s.replace('Text("${t.artist} · ${t.source}", style = MaterialTheme.typography.bodySmall, maxLines = 1)','Text("\${t.artist} · \${t.source}", style = MaterialTheme.typography.bodySmall, maxLines = 1)\n                            t.license?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary, maxLines = 2, overflow = TextOverflow.Ellipsis) }',1)
 p.write_text(s)
 for filename in ("Identifier.kt", "Online.kt", "App.kt"):
     target=src/filename
