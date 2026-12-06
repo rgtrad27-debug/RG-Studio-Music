@@ -5,6 +5,7 @@ on:
     paths:
       - "RGMusicOrganizer_Fonte_4_2.zip"
       - ".github/workflows/build-android.yml"
+      - ".github/scripts/enhance_rgmo_v5.py"
       - "README.md"
 
 permissions:
@@ -24,6 +25,35 @@ jobs:
           unzip -q "RGMusicOrganizer_Fonte_4_2.zip" -d source
           test -f source/MusicOrganizer/settings.gradle.kts
           echo "PROJECT_DIR=$GITHUB_WORKSPACE/source/MusicOrganizer" >> "$GITHUB_ENV"
+
+      - name: Apply RG Music Organizer 1.2.0 enhancements
+        run: |
+          python3 .github/scripts/enhance_rgmo_v5.py
+          python3 -m pip install --user Pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import hashlib
+
+          root = Path("source/MusicOrganizer")
+          artwork = root / "RG-Studio-Music-Icon.png"
+          digest = hashlib.sha256(artwork.read_bytes()).hexdigest()
+          expected = "3cff1ff618ec4f80a971542509c742a750489a36e3412ed22c6307ac95c02f58"
+          if digest != expected:
+              raise SystemExit("A imagem oficial do ícone não corresponde à imagem aprovada.")
+          image = Image.open(artwork).convert("RGBA")
+          for density, size in [("mdpi",48),("hdpi",72),("xhdpi",96),("xxhdpi",144),("xxxhdpi",192)]:
+              folder = root / "app/src/main/res" / ("mipmap-" + density)
+              folder.mkdir(parents=True, exist_ok=True)
+              icon = image.resize((size,size), Image.Resampling.LANCZOS)
+              icon.save(folder / "ic_launcher.png", optimize=True)
+              icon.save(folder / "ic_launcher_round.png", optimize=True)
+          print("Ícone oficial confirmado e aplicado às cinco densidades Android.")
+          PY
+          test ! -e source/MusicOrganizer/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          grep -q "versionCode = 5" source/MusicOrganizer/app/build.gradle.kts
+          grep -q "SpectrumBars" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/App.kt
+          grep -q "attachVisualizer" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/MusicViewModel.kt
 
       - name: Apply MediaStore Kotlin compatibility fix
         run: |
