@@ -1,0 +1,1 @@
+Android build pipeline: use android-actions/setup-android@v3, Java 17, Gradle 8.7 and Android API 35. The APK is not considered ready until the GitHub Actions build succeeds and the artifact is verified.
