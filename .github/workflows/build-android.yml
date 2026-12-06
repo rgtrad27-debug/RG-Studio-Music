@@ -5,6 +5,7 @@ on:
     paths:
       - "RG Studio Music.zip"
       - ".github/workflows/build-android.yml"
+      - "README.md"
 
 permissions:
   contents: read
