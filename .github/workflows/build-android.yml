@@ -29,12 +29,14 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
           p = Path("source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/LibraryScanner.kt")
           s = p.read_text()
           s = s.replace("        val m = MediaStore.Audio.Media\n", "")
-          s = s.replace("m.", "MediaStore.Audio.Media.")
+          s = re.sub(r"(?<![\\w.])m\\.", "MediaStore.Audio.Media.", s)
           p.write_text(s)
           PY
+          grep -q "package com.musicorganizer.app" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/LibraryScanner.kt
           grep -q "MediaStore.Audio.Media.EXTERNAL_CONTENT_URI" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/LibraryScanner.kt
           ! grep -q "val m = MediaStore.Audio.Media" source/MusicOrganizer/app/src/main/java/com/musicorganizer/app/LibraryScanner.kt
 
