@@ -7,6 +7,7 @@ on:
       - ".github/workflows/build-android.yml"
       - ".github/scripts/enhance_rgmo_v5.py"
       - ".github/scripts/fix_rgmo_v5_compile.py"
+      - ".github/scripts/enable_spectrum_permission.py"
       - "README.md"
 
 permissions:
@@ -31,6 +32,7 @@ jobs:
         run: |
           python3 .github/scripts/enhance_rgmo_v5.py
           python3 .github/scripts/fix_rgmo_v5_compile.py
+          python3 .github/scripts/enable_spectrum_permission.py
           python3 -m pip install --user Pillow
           python3 - <<'PY'
           from pathlib import Path
